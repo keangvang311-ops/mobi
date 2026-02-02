@@ -1,35 +1,17 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Link } from "expo-router";
+import { Image, Pressable, Text, View } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const UserCard = ({ name, avatarUrl }) => {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+    // ໃຊ້ Link ເພື່ອໄປຫາໜ້າ user/[name] ໂດຍສົ່ງຄ່າ name ໄປນຳ
+    <Link href={`/user/${name}`} asChild>
+      <Pressable style={styles.card}>
+        <Image source={{ uri: avatarUrl }} style={styles.avatar} />
+        <View style={styles.textContainer}>
+          <Text style={styles.name}>{name}</Text>
+          <Text style={styles.subtitle}>Click to see profile</Text>
+        </View>
+      </Pressable>
+    </Link>
   );
-}
+};

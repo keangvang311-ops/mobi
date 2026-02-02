@@ -1,98 +1,55 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
 
-export default function HomeScreen() {
+import UserCard from "@/components/UserCard";
+import React from "react";
+import { SafeAreaView, ScrollView, StyleSheet } from "react-native";
+
+
+export default function App() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollViewContent}>
+        <UserCard
+          name="Jane Doe"
+          avatarUrl="https://randomuser.me/api/portraits/women/44.jpg"
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <UserCard
+          name="John Smith"
+          avatarUrl="https://randomuser.me/api/portraits/men/22.jpg"
+        />
+        <UserCard
+          name="Alice Johnson"
+          avatarUrl="https://randomuser.me/api/portraits/women/12.jpg"
+        />
+        {/* ເພີ່ມຜູ້ໃຊ້ອື່ນໆ ຖ້າຕ້ອງການ */}
+        <UserCard
+          name="Bob Wilson"
+          avatarUrl="https://randomuser.me/api/portraits/men/32.jpg"
+        />
+        <UserCard
+          name="Emma Davis"
+          avatarUrl="https://randomuser.me/api/portraits/women/65.jpg"
+        />
+        <UserCard
+          name="Miss da"
+          avatarUrl="https://tse2.mm.bing.net/th/id/OIP.APLq6sBOHiSy16LokdNwvwHaE7?rs=1&pid=ImgDetMain&o=7&rm=3"
+        />
+        <UserCard
+          name="Keang"
+          avatarUrl="https://scontent.fvte1-1.fna.fbcdn.net/v/t39.30808-6/619062013_894009949772879_8246824201120637768_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHz5V1ocnN0S6MnEGi8pFLO0XnEBLWtEOnRecQEta0Q6e_Hohy5jGP2x6bNUsOmxdSlmt368YHPZvEBJHoJ77nt&_nc_ohc=ngKUmk1FzLwQ7kNvwG2oXC1&_nc_oc=AdnITHO2lREAI2twnxEfzCL9oNFxjXJ-OnDYQj37jYrSei-X5eSljzVKseVKO3t-x60&_nc_zt=23&_nc_ht=scontent.fvte1-1.fna&_nc_gid=xrLyr4XObreIkdyfg3H30w&oh=00_AftXf48Hayd_m2VzMXRIU54782dfREm0I9ccWoMaymVl7A&oe=69866A04"
+        />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#f5f5f5", 
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  scrollViewContent: {
+    padding: 16,
+    paddingBottom: 20,
   },
 });
