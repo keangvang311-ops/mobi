@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#eee",
+    backgroundColor: "#7a6a6a",
     padding: 10,
     margin: 10,
     borderRadius: 8,
